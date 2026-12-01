@@ -1,32 +1,26 @@
-import { SymbolView, type AndroidSymbol, type SFSymbol } from "expo-symbols";
-import { Pressable, StyleSheet, Text, type ImageSourcePropType } from "react-native";
+import { Column, Host, Icon, Text, TextButton } from '@expo/ui/jetpack-compose';
+import type { AndroidSymbol, SFSymbol } from 'expo-symbols';
+import type { ImageSourcePropType } from 'react-native';
 
 type Props = {
-  label: string;
   icon: {
     android: ImageSourcePropType;
     ios: SFSymbol;
-    web: AndroidSymbol
-  },
-  onPress?: () => void 
+    web: AndroidSymbol;
+  };
+  label: string;
+  onPress: () => void;
 };
 
-export default function iconButton({icon, label, onPress}: Props){
-  return(
-    <Pressable style={styles.iconButton}>
-      <SymbolView name={{web: icon.web}} size={24} tintColor='#fff' />
-      <Text style={styles.iconButtonLabel}>{label}</Text>
-    </Pressable>
+export default function IconButton({ icon, label, onPress }: Props) {
+  return (
+    <Host matchContents>
+      <TextButton onClick={onPress} colors={{ contentColor: '#fff' }}>
+        <Column horizontalAlignment="center" verticalArrangement={{ spacedBy: 12 }}>
+          <Icon source={icon.android} size={24} tint="#fff" />
+          <Text color="#fff">{label}</Text>
+        </Column>
+      </TextButton>
+    </Host>
   );
 }
-
-const styles = StyleSheet.create({
-  iconButton: {
-    justifyContent:'center',
-    alignContent: 'center'
-  },
-  iconButtonLabel: {
-    color: '#fff',
-    marginTop: 12
-  }
-});

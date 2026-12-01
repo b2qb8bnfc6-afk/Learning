@@ -1,26 +1,26 @@
-import { ImageSource } from "@expo/ui/jetpack-compose";
-import { Button, Host, Image, Text, VStack } from '@expo/ui/swift-ui';
-import { buttonStyle, font, foregroundStyle } from "@expo/ui/swift-ui/modifiers";
-import { AndroidSymbol, SFSymbol } from "expo-symbols";
+import { Column, Host, Icon, Text, TextButton } from '@expo/ui/jetpack-compose';
+import type { AndroidSymbol, SFSymbol } from 'expo-symbols';
+import type { ImageSourcePropType } from 'react-native';
 
 type Props = {
-  label: string;
   icon: {
-    android: ImageSource;
+    android: ImageSourcePropType;
     ios: SFSymbol;
-    web: AndroidSymbol
+    web: AndroidSymbol;
   };
-  onPress?: () => void;
+  label: string;
+  onPress: () => void;
 };
 
-export default function IconButton({label, icon, onPress}: Props){
-  return(
+export default function IconButton({ icon, label, onPress }: Props) {
+  return (
     <Host matchContents>
-      <Button onPress={onPress} modifiers={[buttonStyle('plain'), foregroundStyle('#fff')]}/>
-      <VStack spacing={12}>
-        <Image systemName={icon.ios} size={20} />
-        <Text modifiers={[font({size: 14})]}>{label}</Text>
-      </VStack>
+      <TextButton onClick={onPress} colors={{ contentColor: '#fff' }}>
+        <Column horizontalAlignment="center" verticalArrangement={{ spacedBy: 12 }}>
+          <Icon source={icon.android} size={24} tint="#fff" />
+          <Text color="#fff">{label}</Text>
+        </Column>
+      </TextButton>
     </Host>
-  ); 
+  );
 }

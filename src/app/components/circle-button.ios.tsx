@@ -1,30 +1,26 @@
-import { Button, Host, Image } from '@expo/ui/swift-ui';
-import { background, buttonStyle, frame, shapes } from '@expo/ui/swift-ui/modifiers';
-import { StyleSheet, View } from "react-native";
+import { Column, Host, Icon, Text, TextButton } from '@expo/ui/jetpack-compose';
+import type { AndroidSymbol, SFSymbol } from 'expo-symbols';
+import type { ImageSourcePropType } from 'react-native';
 
 type Props = {
-  onPress: ()=>void;
+  icon: {
+    android: ImageSourcePropType;
+    ios: SFSymbol;
+    web: AndroidSymbol;
+  };
+  label: string;
+  onPress: () => void;
 };
-export default function CircleButton({onPress}: Props){
-  return(
-    <View style={styles.circleButtonContainer}>
-      <Host matchContents>
-        <Button onPress={onPress} modifiers={[buttonStyle('plain')]}>
-          <Image 
-            systemName="plus"
-            size={38}
-            color='#25292e'
-            modifiers={[frame({width:84, height: 84}), background('#ffd33d', shapes.circle())]}
-          />
-        </Button>
-      </Host>
-    </View>
+
+export default function IconButton({ icon, label, onPress }: Props) {
+  return (
+    <Host matchContents>
+      <TextButton onClick={onPress} colors={{ contentColor: '#fff' }}>
+        <Column horizontalAlignment="center" verticalArrangement={{ spacedBy: 12 }}>
+          <Icon source={icon.android} size={24} tint="#fff" />
+          <Text color="#fff">{label}</Text>
+        </Column>
+      </TextButton>
+    </Host>
   );
 }
-
-const styles = StyleSheet.create({
-    circleButtonContainer:{
-      marginHorizontal: 60
-    }
-  }
-);
